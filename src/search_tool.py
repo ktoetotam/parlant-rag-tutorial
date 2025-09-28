@@ -37,7 +37,7 @@ async def search_papers(
     for i, h in enumerate(hits, 1):
         src = (h.get("source", "").rsplit("/", 1)[-1]) or h.get("source", "")
         text = h.get("text", "")
-        display = (text[:800] + "...") if len(text) > 800 else text
+        display = (text[:100] + "...") if len(text) > 100 else text
         results.append({"source": src, "text": display, "relevance_rank": i})
 
     # If you want a preformatted string for the agent, put it in data too
